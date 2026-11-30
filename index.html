@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shlok Patil | Android Developer</title>
+    <!-- Modern Typography & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --surface: rgba(23, 30, 49, 0.65);
+            --surface-hover: rgba(30, 41, 69, 0.85);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(56, 189, 248, 0.35);
+            --primary: #38bdf8;
+            --primary-glow: rgba(56, 189, 248, 0.25);
+            --secondary: #818cf8;
+            --emerald: #34d399;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --max-w: 1040px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Subtle Ambient Aura */
+        .ambient-glow {
+            position: fixed;
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(129, 140, 248, 0.08) 50%, transparent 70%);
+            filter: blur(90px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 15, 25, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: var(--max-w);
+            margin: auto;
+            padding: 1.1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-logo span { color: var(--primary); }
+
+        .nav-links {
+            display: flex;
+            gap: 1.75rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+            text-shadow: 0 0 12px var(--primary-glow);
+        }
+
+        /* Main Wrapper */
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: var(--max-w);
+            margin: auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Hero */
+        header {
+            padding: 8rem 0 4rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(52, 211, 153, 0.08);
+            border: 1px solid rgba(52, 211, 153, 0.25);
+            color: var(--emerald);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            margin-bottom: 1.5rem;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--emerald);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--emerald);
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+
+        h1 {
+            font-size: clamp(2.4rem, 6vw, 3.8rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.15;
+            margin-bottom: 1.25rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 40%, var(--primary) 90%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.12rem;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin-bottom: 2.2rem;
+            font-weight: 400;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.8rem 1.6rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #0b0f19;
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(56, 189, 248, 0.45);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Section Layouts */
+        section {
+            padding: 5rem 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 0.35rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.75rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Skills Matrix */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-icon-wrap {
+            width: 44px;
+            height: 44px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.15rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .glass-card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .tag-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .glass-card:hover .tag {
+            border-color: rgba(255, 255, 255, 0.12);
+            color: var(--text-main);
+        }
+
+        /* Experience Component */
+        .experience-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .exp-role {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .exp-company {
+            color: var(--primary);
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .exp-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+
+        .exp-list {
+            list-style: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .exp-list li {
+            position: relative;
+            padding-left: 1.4rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .exp-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Project Cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin: 0.5rem 0 1.5rem;
+            flex-grow: 1;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-top: 1.25rem;
+            transition: gap 0.2s;
+        }
+
+        .project-link:hover {
+            gap: 12px;
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-top: 0.65rem;
+        }
+
+        .service-card .skill-icon-wrap { margin-bottom: 1rem; }
+
+        .service-note {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-top: 1.25rem;
+        }
+
+        .project-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 1.25rem;
+        }
+
+        .whatsapp-btn {
+            background: rgba(52, 211, 153, 0.12);
+            color: var(--emerald);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+        }
+
+        .whatsapp-btn:hover {
+            background: rgba(52, 211, 153, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .form-help {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: -0.5rem;
+        }
+
+        /* Contact Layout */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 2rem;
+        }
+
+        .contact-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1.1rem;
+            text-decoration: none;
+        }
+
+        .contact-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.1rem;
+            transition: all 0.2s;
+        }
+
+        .contact-card:hover .contact-icon {
+            background: var(--primary);
+            color: #0b0f19;
+            border-color: var(--primary);
+        }
+
+        .contact-info span {
+            display: block;
+            font-size: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .contact-info strong {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* Form */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 0.85rem 1.1rem;
+            background: rgba(11, 15, 25, 0.7);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        @media (max-width: 820px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .nav-container { flex-wrap: wrap; gap: 0.8rem; }
+            .nav-links {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.75rem 1rem;
+                justify-content: center;
+                width: 100%;
+            }
+            .nav-links a { font-size: 0.78rem; }
+            header { padding-top: 9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <i class="fa-solid fa-code" style="color: var(--primary);"></i>
+                shlok<span>.dev</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="content-wrapper">
+        <!-- Hero Section -->
+        <header>
+            <div class="status-pill">
+                <span class="status-dot"></span> Available for Opportunities
+            </div>
+            <h1>Hi, I'm <span class="gradient-text">Shlok Sandesh Patil</span></h1>
+            <p class="hero-desc">
+                Computer Engineering student and Android Developer building practical digital solutions — from mobile applications to business websites and custom software.
+            </p>
+            <div class="btn-group">
+                <a href="#projects" class="btn btn-primary">
+                    <i class="fa-solid fa-layer-group"></i> Explore Projects
+                </a>
+                <a href="#services" class="btn btn-secondary">
+                    <i class="fa-solid fa-laptop-code"></i> Explore Services
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <i class="fa-regular fa-paper-plane"></i> Hire Me
+                </a>
+            </div>
+        </header>
+
+        <!-- Technical Skills Section -->
+        <section id="about">
+            <div class="section-header">
+                <span class="section-tag">Capabilities</span>
+                <h2 class="section-title">Technical Expertise</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="glass-card">
+                    <div class="skill-icon-wrap"><i class="fa-solid fa-terminal"></i></div>
+                    <h3>Core & Languages</h3>
+                    <div class="tag-wrap">
+                        <span class="tag">Java</span>
+                        <span class="tag">Kotlin</span>
+                        <span class="tag">XML Layouts</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">C / C++</span>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="skill-icon-wrap"><i class="fa-brands fa-android"></i></div>
+                    <h3>Android Ecosystem</h3>
+                    <div class="tag-wrap">
+                        <span class="tag">Android Studio</span>
+                        <span class="tag">MVVM Pattern</span>
+                        <span class="tag">LiveData / ViewModel</span>
+                        <span class="tag">BroadcastReceiver</span>
+                        <span class="tag">RecyclerView</span>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="skill-icon-wrap"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                    <h3>Cloud & Networking</h3>
+                    <div class="tag-wrap">
+                        <span class="tag">Firebase Auth / RTDB</span>
+                        <span class="tag">Retrofit HTTP</span>
+                        <span class="tag">RESTful APIs</span>
+                        <span class="tag">Google Maps API</span>
+                        <span class="tag">Razorpay SDK</span>
+                        <span class="tag">Git & GitHub</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Services Section -->
+        <section id="services">
+            <div class="section-header">
+                <span class="section-tag">What I Can Help With</span>
+                <h2 class="section-title">Development Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="glass-card service-card">
+                    <div class="skill-icon-wrap"><i class="fa-solid fa-globe"></i></div>
+                    <h3>Business Websites</h3>
+                    <p>Responsive websites for local businesses, professionals, and organisations, with clear service information and enquiry options.</p>
+                    <div class="tag-wrap">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="skill-icon-wrap"><i class="fa-brands fa-android"></i></div>
+                    <h3>Android Applications</h3>
+                    <p>Native Android app development for useful business workflows, customer experiences, and project ideas.</p>
+                    <div class="tag-wrap">
+                        <span class="tag">Java</span>
+                        <span class="tag">Kotlin</span>
+                        <span class="tag">Firebase</span>
+                    </div>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="skill-icon-wrap"><i class="fa-solid fa-gears"></i></div>
+                    <h3>Custom Software</h3>
+                    <p>Simple, purpose-built software concepts for tasks such as records, bookings, attendance, and business operations.</p>
+                    <div class="tag-wrap">
+                        <span class="tag">Database</span>
+                        <span class="tag">APIs</span>
+                        <span class="tag">Automation</span>
+                    </div>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="skill-icon-wrap"><i class="fa-solid fa-bug"></i></div>
+                    <h3>Testing & Maintenance</h3>
+                    <p>Basic functional checks, bug reporting, updates, and ongoing support for websites and applications.</p>
+                    <div class="tag-wrap">
+                        <span class="tag">Functional Testing</span>
+                        <span class="tag">Bug Reports</span>
+                    </div>
+                </div>
+            </div>
+            <p class="service-note">Have a project idea? Share the requirement and I can discuss the scope, timeline, and estimate before work begins.</p>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience">
+            <div class="section-header">
+                <span class="section-tag">Trajectory</span>
+                <h2 class="section-title">Work Experience</h2>
+            </div>
+            <div class="glass-card experience-card">
+                <div class="exp-header">
+                    <div>
+                        <div class="exp-role">Android Developer Trainee</div>
+                        <div class="exp-company">ProAzure Technologies, Pune</div>
+                    </div>
+                    <span class="exp-date">Jun 2025 – Aug 2025</span>
+                </div>
+                <ul class="exp-list">
+                    <li>Engineered scalable native Android applications utilizing Java, custom XML layouts, and modern Android Studio workflows.</li>
+                    <li>Integrated Firebase Authentication and Firebase Realtime Database for real-time state synchronization and access control.</li>
+                    <li>Connected dynamic RESTful endpoints via Retrofit and architected responsive reactive UIs using ViewModel, LiveData, and Fragments.</li>
+                    <li>Performed thorough API endpoint testing and JSON response validation in Postman with robust error handling.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <div class="section-header">
+                <span class="section-tag">Portfolio</span>
+                <h2 class="section-title">Featured Projects</h2>
+            </div>
+            <div class="projects-grid">
+                <!-- Weather App -->
+                <div class="glass-card project-card">
+                    <div>
+                        <h3>Live Weather Forecast</h3>
+                        <p class="project-desc">Real-time weather tracking application pulling OpenWeatherMap data via Retrofit HTTP and Gson deserialization for predictive atmospheric metrics.</p>
+                        <div class="tag-wrap">
+                            <span class="tag">Java</span>
+                            <span class="tag">Retrofit</span>
+                            <span class="tag">REST API</span>
+                            <span class="tag">Gson</span>
+                        </div>
+                    </div>
+                    <a href="https://github.com/shlokpatil435/wheatherapp" target="_blank" class="project-link">
+                        View Repository <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Parking Finder -->
+                <div class="glass-card project-card">
+                    <div>
+                        <h3>Parking Slot Finder</h3>
+                        <p class="project-desc">Geospatial slot booking platform featuring route mapping via Google Maps API, Razorpay checkout integration, and live updates with Firebase.</p>
+                        <div class="tag-wrap">
+                            <span class="tag">Java</span>
+                            <span class="tag">Google Maps</span>
+                            <span class="tag">Razorpay</span>
+                            <span class="tag">Firebase</span>
+                        </div>
+                    </div>
+                    <a href="https://github.com/shlokpatil435/Parkingfinder" target="_blank" class="project-link">
+                        View Repository <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Expense Tracker -->
+                <div class="glass-card project-card">
+                    <div>
+                        <h3>Automated Expense Tracker</h3>
+                        <p class="project-desc">Automated personal finance manager utilizing background BroadcastReceivers to parse incoming transactional SMS alerts and log analytics to Firebase.</p>
+                        <div class="tag-wrap">
+                            <span class="tag">Java</span>
+                            <span class="tag">BroadcastReceiver</span>
+                            <span class="tag">Jetpack</span>
+                            <span class="tag">Firebase</span>
+                        </div>
+                    </div>
+                    <a href="https://github.com/shlokpatil435/expensetracker" target="_blank" class="project-link">
+                        View Repository <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="section-header">
+                <span class="section-tag">Have a Project in Mind?</span>
+                <h2 class="section-title">Let’s Build Something Useful</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-stack">
+                    <a href="https://wa.me/919309285598?text=Hi%20Shlok%2C%20I%20have%20a%20project%20enquiry." target="_blank" rel="noopener noreferrer" class="glass-card contact-card">
+                        <div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div class="contact-info">
+                            <span>WhatsApp — Project Enquiry</span>
+                            <strong>Chat about your project</strong>
+                        </div>
+                    </a>
+                    <a href="mailto:shlokpatil57@gmail.com" class="glass-card contact-card">
+                        <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="contact-info">
+                            <span>Email</span>
+                            <strong>shlokpatil57@gmail.com</strong>
+                        </div>
+                    </a>
+
+                    <a href="tel:+919309285598" class="glass-card contact-card">
+                        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div class="contact-info">
+                            <span>Phone</span>
+                            <strong>+91 9309285598</strong>
+                        </div>
+                    </a>
+
+                    <a href="https://linkedin.com/in/shlokpatil0414" target="_blank" class="glass-card contact-card">
+                        <div class="contact-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+                        <div class="contact-info">
+                            <span>LinkedIn</span>
+                            <strong>in/shlokpatil0414</strong>
+                        </div>
+                    </a>
+
+                    <a href="https://github.com/shlokpatil435" target="_blank" class="glass-card contact-card">
+                        <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
+                        <div class="contact-info">
+                            <span>GitHub</span>
+                            <strong>shlokpatil435</strong>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="glass-card">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <input id="visitor-name" type="text" placeholder="Your Name" autocomplete="name" required>
+                        </div>
+                        <div class="form-group">
+                            <input id="visitor-email" type="email" placeholder="Your Email Address" autocomplete="email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="visitor-message" rows="4" placeholder="Tell me briefly about your project..." required></textarea>
+                        </div>
+                        <p class="form-help">This opens your email app with the enquiry ready to send.</p>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                            Send Enquiry <i class="fa-regular fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 Shlok Sandesh Patil. Built with modern web standards.</p>
+        </footer>
+    </div>
+
+
+    <script>
+        // Opens the visitor's default email app with the enquiry details.
+        // No message is claimed as sent until the visitor sends the email.
+        document.getElementById('contact-form').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById('visitor-name').value.trim();
+            const email = document.getElementById('visitor-email').value.trim();
+            const message = document.getElementById('visitor-message').value.trim();
+
+            const subject = encodeURIComponent('Project enquiry from ' + name);
+            const body = encodeURIComponent(
+                'Name: ' + name + '\n' +
+                'Email: ' + email + '\n\n' +
+                'Project details:\n' + message
+            );
+
+            window.location.href = 'mailto:shlokpatil57@gmail.com?subject=' + subject + '&body=' + body;
+        });
+    </script>
+
+</body>
+</html>
